@@ -12,6 +12,21 @@ version with no section here can't be released.
 
 ## [Unreleased]
 
+## [0.2.11] - 2026-12-02
+
+### Server
+
+#### Changed
+
+- If you host your own server and change its game port, server lists now find it on the game port plus 1. Before, it kept answering on port 27017, so the Lodestone app showed it as offline.
+
+#### Fixed
+
+- World uploads now refuse a zip with two files or folders whose names differ only in capitals, so one can't overwrite or mix with the other.
+- A world upload that fails partway no longer leaves a broken backup in your list.
+- When a backup, upload or restore fails for a reason the server didn't expect, the app now says your world wasn't changed, instead of showing the program's error.
+- The backup list now skips linked files, so a download or restore only reads backups the server made or kept itself. If you host your own server, update to 0.2.11.
+
 ## [0.2.10] - 2026-11-25
 
 ### Server
