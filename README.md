@@ -29,6 +29,7 @@
 
 ## Known limitations
 
+- **The server and every player need the same Delverium build.** After a Delverium update, update the server's game files too.
 - **It isn't an anti-cheat.** Lodestone doesn't check what players do in the game.
 
 ## Requirements
@@ -42,7 +43,7 @@
 
 ## Ports
 
-Everything derives from one number, so you only ever choose the gameplay port.
+You choose the gameplay port. Set `QueryPort` to the gameplay port + 1 yourself; the others follow on their own.
 
 | Port | Protocol | Used for |
 |---|---|---|
@@ -63,29 +64,48 @@ The two UDP ports must be open on the host firewall and forwarded if the server 
 1. Put a copy of Delverium's game files on the host from your own Steam copy: install the game through Steam on the host, or copy the game folder from a PC that has it.
 2. Download `LodestoneServer-<version>.zip` from the [latest release](https://github.com/HumanGenome/LodestoneServer/releases/latest) and copy the contents of its `LodestoneServer\bepinex\` folder **over** the game folder, so `winhttp.dll`, `doorstop_config.ini`, `BepInEx\` and `dotnet\` sit next to `Delverium.exe`.
 3. Put a file named `steam_appid.txt` next to `Delverium.exe` containing the single line `2710040` (`3426800` if the folder holds the free demo).
-4. Start the server once from the game folder so it writes its default config files, then stop it:
+4. Open a Command Prompt in the game folder and start the server once, so it writes its default config files. Then end `Delverium.exe` in Task Manager.
 
-   ```
+   ```bat
    Delverium.exe -batchmode -nographics
    ```
 
-5. Edit `BepInEx\config\com.humangenome.lodestone.host.cfg`: set the gameplay port, the server name, the world name, size and difficulty, and a join password if you want one. Set an admin password in `com.humangenome.lodestone.admin.cfg` to switch on RCON and the admin API.
-6. Start the server again. The world is created on the first start. `lodestone\boot-report.txt` next to the game says `HOSTING` once players can join, or exactly what stopped it if they can't.
+5. Edit these settings in `BepInEx\config\com.humangenome.lodestone.host.cfg`. Put comments on their own line: text after a value becomes part of the value.
+
+   ```ini
+   [Host]
+   GamePort = 27016
+   # Always GamePort + 1
+   QueryPort = 27017
+   ServerName = My Delverium server
+   # Empty = anyone can join
+   JoinPassword =
+
+   [World]
+   Name = My world
+   # CASUAL, NORMAL or HARD
+   Difficulty = NORMAL
+   # SMALL, MEDIUM or LARGE. Only used when the world is created
+   Size = MEDIUM
+   ```
+
+   For RCON and the admin API, set `Password` in `com.humangenome.lodestone.admin.cfg`.
+6. Start the server again. It creates the world if there is none with that name. `lodestone\boot-report.txt` next to the game says `HOSTING` once players can join, or exactly what stopped it if they can't.
 7. Give players the IP and port. They add it in the Lodestone app and press Connect.
 
-Running two servers on one machine: give each its own copy of the game folder and its own gameplay port. Every other port follows from it, and each folder keeps its own saves, config and status files.
+Running two servers on one machine: give each its own copy of the game folder and its own `GamePort` and `QueryPort`, at least 10 apart. Each folder keeps its own saves, config and status files.
 
 ## The live map page
 
 Open `http://<server ip>:<game port + 5>/` in a browser. The server serves the page itself, so there's nothing else to install.
 
 <p align="center">
-  <img src="docs/img/map-page.png" alt="The live map page: the whole world, a player's live position, the area selector and the map controls" width="860">
+  <img src="docs/img/map-page.png" alt="The live map page: the whole world, two players' live positions, the teleporters, the area selector and the map controls" width="860">
 </p>
 
 - **The map**: the world drawn from the game's own terrain art, one level at a time, redrawn as players mine, build and explore.
 - **Players**: every connected player marked where they stand, refreshed every few seconds.
-- **Points of interest**: the teleporters, live from the game.
+- **Landmarks**: the teleporters, the world spawn and the beds of players who are online.
 - **History**: plays back how the world changed, from frames the server keeps.
 
 The page and its JSON are open to anyone with the address. Set `AccessKey` under `[Map]` to require a key. Details and the API are in [docs/map.md](docs/map.md).

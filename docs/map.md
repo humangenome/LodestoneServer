@@ -3,7 +3,7 @@
 Every Lodestone server draws its world on its own web port, game port + 5 (`27021` for a server on the default `27016`). The page runs inside the game process and needs nothing else installed. Open `http://<server ip>:<game port + 5>/` in a browser.
 
 <p align="center">
-  <img src="img/map-page.png" alt="The live map page: the whole world with a player's live position" width="860">
+  <img src="img/map-page.png" alt="The live map page: the whole world, two players' live positions, the teleporters, the area selector and the map controls" width="860">
 </p>
 
 ## What's on it
