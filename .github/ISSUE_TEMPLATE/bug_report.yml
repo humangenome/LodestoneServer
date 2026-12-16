@@ -13,7 +13,7 @@ body:
     id: lodestone-version
     attributes:
       label: Lodestone version
-      placeholder: "e.g. v0.2.4, and which package you installed"
+      placeholder: "e.g. v0.2.10"
     validations:
       required: true
 
@@ -68,7 +68,7 @@ body:
     attributes:
       label: Logs
       description: |
-        Paste or attach the relevant excerpts from the server log and the game's own log. Redact passwords and addresses you would rather not publish.
+        Attach `BepInEx\LogOutput.log` and `lodestone\boot-report.txt` from the server's folder. Remove passwords and IP addresses first.
       render: text
 
   - type: checkboxes

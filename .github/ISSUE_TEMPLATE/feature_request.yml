@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest a new capability or behaviour for LodestoneServer
+description: Suggest something new for LodestoneServer
 labels: ["enhancement", "needs-triage"]
 body:
   - type: markdown
@@ -33,5 +33,5 @@ body:
     attributes:
       label: Confirmations
       options:
-        - label: I've searched existing issues and discussions for the same idea
+        - label: I've searched existing issues for the same idea
           required: true
