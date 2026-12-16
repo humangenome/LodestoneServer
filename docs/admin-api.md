@@ -153,7 +153,7 @@ X-Lodestone-Content-SHA256: <sha256hex(body)>        (required for a body over 6
 - `<sha256hex(body)>` is the hash of the empty string for a GET.
 - The server reads no body until the signature headers are there and the timestamp is current. A body up to 64 KB is then read and checked. A bigger one (a world zip) must name its hash in `X-Lodestone-Content-SHA256`: the signature is checked against that hash before the first byte is read, and the body must match it. Without the header such a request is refused unread. Chunked bodies are not accepted.
 - A timestamp more than 300 seconds from the server's clock is rejected.
-- A signature is single-use inside that window.
+- A signature on a `POST` works once. A signed `GET` can be sent again inside that window.
 - Five wrong signatures from one address in ten minutes turn that address away for a minute, then longer on repeats (up to 15 minutes). The count is shared with RCON's wrong passwords. A missing signature or a clock problem does not count.
 - Every failure is `401 {"error":"unauthorized: <reason>"}`. The reason is a short sentence (no signature, clock skew, a password that differs from the caller's, a replayed signature) so an admin tool can tell its user what to fix; it never carries the password or the expected signature.
 
