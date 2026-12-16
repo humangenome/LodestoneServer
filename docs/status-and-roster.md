@@ -4,7 +4,7 @@ A Lodestone server keeps a few plain files in `<game>\lodestone\` so a panel, a 
 
 ## boot-report.txt
 
-Written on every start, rewritten as the start progresses. The first line is the verdict. The rest is a page of plain text: the game build and engine version, which patches applied and what each one is for, the world state, the ports, and whether a join password is in force.
+Written on every start, rewritten as the start progresses. The `verdict:` line near the top says where the start has got to. The rest is a page of plain text: the game build and engine version, which patches applied and what each one is for, the world state, the ports, and whether a join password is in force.
 
 | Verdict | Means |
 |---|---|
@@ -89,4 +89,6 @@ The ban list, kept across restarts, in the same folder. Edit it through RCON (`b
 
 ## Stopping and restarting
 
-`shutdown` and `restart` over RCON or the API save the world first, then exit. `restart` also leaves a `restart-requested` file in the folder, so whatever starts your server knows to start it again. Both take a delay in seconds and a reason, and the in-game chat counts the delay down. `cancel` stops a pending one.
+`shutdown` and `restart` over RCON or the API save the world first, then exit. `restart` also leaves a `restart-requested` file in the folder, so whatever starts your server knows to start it again. Both take a delay in seconds and a reason. `cancel` stops a pending one. Players see no countdown from these two: to warn them first, use `/warn` or `/restart` in the [in-game chat](chat.md#for-admins).
+
+Each stop writes `last-shutdown.json` in the folder: when, why, whether it was a restart and whether the world was saved.

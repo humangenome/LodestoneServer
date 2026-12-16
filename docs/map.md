@@ -8,11 +8,11 @@ Every Lodestone server draws its world on its own web port, game port + 5 (`2702
 
 ## What's on it
 
-- **The world**, one level at a time, drawn from the game's own terrain art: grass, sand, water, stone, farmed soil, the lot. The picture is rebuilt only when tiles actually change, so a busy mining session shows up within seconds and an idle world costs nothing.
-- **Close in, the game's own ground art.** Zoomed out, the map is one colour per tile. Zoomed in, the browser draws the game's own ground textures.
+- **The world**, one level at a time, drawn from the game's own art. What players mine and build shows up within about a minute.
 - **Players**: every connected player marked where they stand, with their name, refreshed every few seconds. A player whose position has gone stale is shown as stale rather than drawn somewhere wrong.
-- **Points of interest**: the teleporters, live from the game.
-- **History**: the server keeps frames of how each level changed, and the page's History button plays them back.
+- **Landmarks**: the teleporters, the world spawn and the beds of players who are online.
+- **Fog of war**: an option under **Layers** that hides what players haven't discovered yet.
+- **History**: the page's History button plays back how each level changed. The server only looks for changes while someone has the map open, and for 5 minutes after, so History has no frames from the hours nobody was looking.
 
 ## Configuration
 
@@ -24,18 +24,24 @@ Enable = true
 # 0 = game port + 5
 Port = 0
 BindAddress = 0.0.0.0
-# empty = the page and its JSON are open to anyone with the address
+# Empty = the page and its JSON are open to anyone with the address
 AccessKey =
-# look for changed tiles this often
+# Look for changed tiles this often
 RescanSeconds = 60
-# sample player positions this often
+# Read player positions this often
 PlayerIntervalSeconds = 1
+
+[Fog]
+# Remember which tiles players have been near
+Enable = true
+RevealRadius = 14
+# true = hide undiscovered tiles from everyone, for a map anyone can open
+Force = false
 
 [Timelapse]
 Enable = true
-# at most one frame this often
+# At most one frame this often, and only when this many tiles changed
 MinMinutes = 60
-# and only when at least this many tiles changed
 MinChangedTiles = 25
 MaxFrames = 240
 MaxMegabytes = 200
@@ -56,7 +62,7 @@ Everything the page draws comes from these routes, so a Discord bot, a hosting p
 | `/tiles/<levelId>.png?v=<revision>` | that level's map image |
 | `/tiles/<levelId>-data.png?v=<revision>` | that level's tile grid as data, one pixel per tile |
 | `/api/players` | every connected player with level and position |
-| `/api/pois` | the teleporters |
+| `/api/pois` | the teleporters, the world spawn and the beds of players who are online |
 | `/api/timelapse` | the timelapse summary; `?level=<id>` for one level's frames |
 | `/timelapse/<levelId>/<unixMs>.png` | a past frame |
 | `/assets/tileset.png`, `/assets/tileset.json` | the terrain art the viewer draws close in |
@@ -65,4 +71,4 @@ Everything the page draws comes from these routes, so a Discord bot, a hosting p
 
 ## What it costs the server
 
-Scanning runs in short slices on the game thread with a fixed budget per frame, and a rescan happens only when something changed. The heavy work, turning tiles into a picture, runs off the game thread. A world nobody is changing costs the server nothing beyond the player position sample.
+Very little. While someone has the map open, the server looks for changed tiles in slices of about a millisecond a frame. With nobody looking, it stops scanning after 5 minutes.

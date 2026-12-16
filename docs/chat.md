@@ -31,9 +31,9 @@ An admin is a player whose Steam ID is listed under `Admins` in the chat config.
 | `/spawn [player]` | teleport to the world spawn |
 | `/back` | undo your last teleport |
 | `/warn <minutes> [reason]` | a countdown broadcast with no restart at the end |
-| `/restart <minutes> [reason]` | a countdown, then save and restart |
+| `/restart <minutes> [reason]` | a countdown, then save and close the server. It comes back only if something starts it again |
 | `/cancel` | cancel a pending countdown |
-| `/kick`, `/ban`, `/unban`, `/bans`, `/save`, `/status` | the same as the RCON commands of the same name |
+| `/kick`, `/ban`, `/unban`, `/bans`, `/save`, `/status` | the same as the [RCON commands](admin-api.md#source-rcon) of the same name |
 
 Countdowns announce at 30, 15, 10, 5, 2 and 1 minutes and at 30 and 10 seconds. Teleports go through the game's own movement message, so every player sees the move. Every admin command, and every refusal, is written to the server console so the log shows who did what.
 
@@ -44,35 +44,33 @@ Countdowns announce at 30, 15, 10, 5, 2 and 1 minutes and at 30 and 10 seconds. 
 ```ini
 [Chat]
 Enable = true
-# the key that opens the chat line
+# The key that opens the chat line
 OpenKey = T
-# bytes per message; longer messages are cut
+# Bytes per message. Longer messages are cut
 MaxMessageLength = 200
-# announce joins and leaves
+# Announce joins and leaves
 JoinLeaveNotices = true
-# sent to each player once, on join, and shown by /motd
+# Message of the day, sent to each player once when they join and shown by /motd
 Motd =
 
 [Chat.Admin]
-# comma-separated player ids allowed to run admin commands
+# Steam IDs allowed to run admin commands, separated by commas
 Admins =
 
 [Chat.Limits]
-# messages a player may send at once
+# Messages a player may send at once, then per minute
 Burst = 3
-# and per minute
 PerMinute = 20
-# lines kept for players who join later
+# Lines kept in lodestone\chat-history.json
 HistoryLines = 200
 
 [Chat.Ui]
-# messages kept on screen
+# Messages kept on screen
 Lines = 8
-# full brightness after the last message
+# Seconds at full brightness after the last message, then seconds to fade out
 HoldSeconds = 9
-# then fade to nothing
 FadeSeconds = 2
-# translucent bar behind each line
+# Translucent bar behind each line
 Backdrop = true
 # 1 = the game's own message text size
 FontScale = 1
