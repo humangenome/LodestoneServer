@@ -91,8 +91,9 @@ Base URL `http://<server ip>:<game port + 4>`. Every response carries an `X-Lode
 | GET | `/api/v1/players` | Names, session length, ping. No positions. Can be made signed with `PublicPlayerList = false` |
 | GET | `/api/v1/manifest` | What the server runs and what it asks of a player |
 
+`GET /api/v1/health` answers `200` with:
+
 ```json
-// GET /api/v1/health -> 200
 {"ok":true,"instance":"Deep Hollow","server_name":"Deep Hollow",
  "lodestone_version":"0.2.7","gameplay_port":27016,"query_port":27017,
  "rcon_port":27019,"http_port":27020,

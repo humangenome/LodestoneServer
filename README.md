@@ -34,7 +34,7 @@
 
 ## Requirements
 
-| | |
+| | You need |
 |---|---|
 | OS | Windows 10, Windows 11, or Windows Server |
 | Game files | A Delverium installation on the host, from your own Steam copy |
