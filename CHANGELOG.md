@@ -172,7 +172,7 @@ The first public release. Everything below is new in the sense that matters: thi
 #### Added
 
 - A Delverium server that runs on its own: it generates a world, keeps it saved, and reloads the same world on the next start. No player has to be online for the world to exist.
-- Runs without a graphics card, a monitor, a desktop session, or a signed-in Steam account, so it is happy on a spare machine or a rented one.
+- Runs without a graphics card, a monitor or a desktop session, so it is happy on a spare machine or a rented one.
 - Players connect by address on a configurable port, up to Delverium's usual eight.
 - Server status on the port above the gameplay port, so the app can show whether a saved server is up and how many people are on it.
 - In-game chat, including server-wide messages, useful for warning a group about a scheduled restart without needing them in Discord.
