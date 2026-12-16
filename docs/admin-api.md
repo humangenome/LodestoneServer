@@ -9,19 +9,28 @@ Every Lodestone server has Source RCON on game port + 3 and a signed HTTP API on
 ```ini
 [Admin]
 Enable = true
-BindAddress = 0.0.0.0            # 127.0.0.1 keeps both listeners on the box
-Password =                       # the RCON password and the HTTP signing secret; EMPTY = both listeners stay OFF
-InstanceId =                     # defaults to the host's ServerName
-GamePort = 0                     # 0 = read from the host config
-RconPort = 0                     # 0 = game port + 3
-HttpPort = 0                     # 0 = game port + 4
-PublicPlayerList = true          # serve /api/v1/players without a signature
-AdvertisePlayersToSteam = true   # feed the real player count to server query
+# 127.0.0.1 keeps both listeners on the box
+BindAddress = 0.0.0.0
+# the RCON password and the HTTP signing secret; EMPTY = both listeners stay OFF
+Password =
+# defaults to the host's ServerName
+InstanceId =
+# 0 = read from the host config
+GamePort = 0
+# 0 = game port + 3
+RconPort = 0
+# 0 = game port + 4
+HttpPort = 0
+# serve /api/v1/players without a signature
+PublicPlayerList = true
+# feed the real player count to server query
+AdvertisePlayersToSteam = true
 IncludeHostPlayer = false
 
 [Roster]
 IntervalMs = 5000
-Path =                           # empty = <game>\lodestone\roster.json
+# empty = <game>\lodestone\roster.json
+Path =
 
 [Console]
 BufferLines = 2000

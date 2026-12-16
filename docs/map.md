@@ -21,16 +21,22 @@ Every Lodestone server draws its world on its own web port, game port + 5 (`2702
 ```ini
 [Map]
 Enable = true
-Port = 0                 # 0 = game port + 5
+# 0 = game port + 5
+Port = 0
 BindAddress = 0.0.0.0
-AccessKey =              # empty = the page and its JSON are open to anyone with the address
-RescanSeconds = 60           # look for changed tiles this often
-PlayerIntervalSeconds = 1    # sample player positions this often
+# empty = the page and its JSON are open to anyone with the address
+AccessKey =
+# look for changed tiles this often
+RescanSeconds = 60
+# sample player positions this often
+PlayerIntervalSeconds = 1
 
 [Timelapse]
 Enable = true
-MinMinutes = 60          # at most one frame this often
-MinChangedTiles = 25     # and only when at least this many tiles changed
+# at most one frame this often
+MinMinutes = 60
+# and only when at least this many tiles changed
+MinChangedTiles = 25
 MaxFrames = 240
 MaxMegabytes = 200
 ```

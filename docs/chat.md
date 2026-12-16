@@ -44,25 +44,38 @@ Countdowns announce at 30, 15, 10, 5, 2 and 1 minutes and at 30 and 10 seconds. 
 ```ini
 [Chat]
 Enable = true
-OpenKey = T                      # the key that opens the chat line
-MaxMessageLength = 200           # bytes per message; longer messages are cut
-JoinLeaveNotices = true          # announce joins and leaves
-Motd =                           # sent to each player once, on join, and shown by /motd
+# the key that opens the chat line
+OpenKey = T
+# bytes per message; longer messages are cut
+MaxMessageLength = 200
+# announce joins and leaves
+JoinLeaveNotices = true
+# sent to each player once, on join, and shown by /motd
+Motd =
 
 [Chat.Admin]
-Admins =                         # comma-separated player ids allowed to run admin commands
+# comma-separated player ids allowed to run admin commands
+Admins =
 
 [Chat.Limits]
-Burst = 3                        # messages a player may send at once
-PerMinute = 20                   # and per minute
-HistoryLines = 200               # lines kept for players who join later
+# messages a player may send at once
+Burst = 3
+# and per minute
+PerMinute = 20
+# lines kept for players who join later
+HistoryLines = 200
 
 [Chat.Ui]
-Lines = 8                        # messages kept on screen
-HoldSeconds = 9                  # full brightness after the last message
-FadeSeconds = 2                  # then fade to nothing
-Backdrop = true                  # translucent bar behind each line
-FontScale = 1                    # 1 = the game's own message text size
+# messages kept on screen
+Lines = 8
+# full brightness after the last message
+HoldSeconds = 9
+# then fade to nothing
+FadeSeconds = 2
+# translucent bar behind each line
+Backdrop = true
+# 1 = the game's own message text size
+FontScale = 1
 ```
 
 ## Safety
