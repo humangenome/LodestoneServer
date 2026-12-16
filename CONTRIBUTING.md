@@ -44,8 +44,8 @@ The release workflow publishes the `CHANGELOG.md` section for the tag being rele
 
 The tag, the version stamped in the build, and the CHANGELOG heading must all agree. `tools/ci/assert-version.sh` checks this and runs in both workflows. Run it locally before tagging:
 
-```
-tools/ci/assert-version.sh --tag v0.1.0
+```bash
+tools/ci/assert-version.sh --tag vX.Y.Z
 ```
 
 ## Pull requests
