@@ -3,6 +3,3 @@ contact_links:
   - name: Player-side issues
     url: https://github.com/HumanGenome/Lodestone/issues
     about: Problems with the Lodestone app on a player's PC, such as installing, connecting or updates.
-  - name: Hosting support
-    url: https://www.survivalservers.com/support
-    about: If you rent a managed Lodestone server, panel/billing/support requests go to your host, not here.
