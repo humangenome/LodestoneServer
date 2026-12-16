@@ -9,7 +9,7 @@ Report it privately through GitHub's security advisory form:
 - Server: https://github.com/HumanGenome/LodestoneServer/security/advisories/new
 - App and hub: https://github.com/HumanGenome/Lodestone/security/advisories/new
 
-**There is no security mailing address.** The advisory forms above are the only reporting channel; an email address claiming to be ours is not one.
+**There is no security email address.** The two forms above are the only way to report.
 
 Include:
 
