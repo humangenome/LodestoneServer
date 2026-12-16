@@ -13,6 +13,9 @@
 
 [Delverium](https://store.steampowered.com/app/2710040/) has no dedicated server. LodestoneServer runs the game as one on a Windows machine, and players join it by IP with the [Lodestone app](https://github.com/HumanGenome/Lodestone). This repo is for hosts. Players only need the app.
 
+> [!IMPORTANT]
+> Delverium has Steam's launch check, so it closes at once when Steam didn't start it. How to get past that check on your own machine isn't written up yet. [Issue #1](https://github.com/HumanGenome/LodestoneServer/issues/1) tracks it.
+
 ## What it does
 
 - Runs Delverium with no screen and no graphics card
@@ -59,7 +62,7 @@ The two UDP ports must be open on the host firewall and forwarded if the server 
 
 ## Setup
 
-**Before you start:** Delverium has Steam's launch check, so it closes at once when Steam didn't start it. How to get past that check on your own machine isn't written up yet.
+Steam's launch check stops these steps at step 4 today. See the note at the top of this page.
 
 1. Put a copy of Delverium's game files on the host from your own Steam copy: install the game through Steam on the host, or copy the game folder from a PC that has it.
 2. Download `LodestoneServer-<version>.zip` from the [latest release](https://github.com/HumanGenome/LodestoneServer/releases/latest) and copy the contents of its `LodestoneServer\bepinex\` folder **over** the game folder, so `winhttp.dll`, `doorstop_config.ini`, `BepInEx\` and `dotnet\` sit next to `Delverium.exe`.
